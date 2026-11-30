@@ -1,6 +1,6 @@
 [project]
 name = "collective.blicca.footerblocks"
-version = "1.0.0a4.dev0"
+version = "2.0.0a1.dev0"
 description = "Blicca rendering of editable footer blocks (collective.volto.footer) on stock Plone and plone.pageletlayout sites"
 readme = "README.md"
 requires-python = ">=3.11"
@@ -25,7 +25,7 @@ keywords = ["Plone", "CMS"]
 dependencies = [
     "Plone>=6.2",
     "collective.volto.footer",
-    "plone.blicca.auroraeditor>=1.0.0a5",
+    "plone.blicca.auroraeditor>=2.0.0a1",
     "plone.rest",
 ]
 

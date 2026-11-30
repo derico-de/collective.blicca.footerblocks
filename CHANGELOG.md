@@ -1,13 +1,15 @@
 # Changelog
 
-## 1.0.0a4 (unreleased)
+## 2.0.0a1 (unreleased)
 
 
 - Store the footer body in the `main` region with `"@type": "plate"`, as
   the editor now stores page bodies. Upgrade step 1004 moves authored
   footers off `__somersault__`, on the site root and every footer carrier.
-  Run it together with the editor's upgrade step 1011: neither renders the
-  old shape any more.
+  It also takes the region out of `blocks_layout`, as upstream keeps it, and
+  logs footer blocks stored beside it, which no longer render. Breaking:
+  requires `plone.blicca.auroraeditor>=2.0.0a1`; run the step together with
+  the editor's upgrade step 1011, as neither renders the old shape any more.
 - Require Python 3.11, as `plone.blicca.auroraeditor` does.
 
 

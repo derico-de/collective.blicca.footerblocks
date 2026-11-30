@@ -36,7 +36,7 @@ def plate_footer(value):
                 "value": value,
             }
         },
-        "blocks_layout": {"items": [MAIN_REGION]},
+        "blocks_layout": {"items": []},
     }
 
 
@@ -120,7 +120,7 @@ class TestEditFooterView(EditingBase):
         data = view.config()["data"]
         value = data["blocks"][MAIN_REGION]["value"]
         assert value == [{"type": "p", "children": [{"text": "footer words"}]}]
-        assert data["blocks_layout"] == {"items": [MAIN_REGION]}
+        assert data["blocks_layout"] == {"items": []}
 
     def test_resolveuid_links_resolve_for_the_editor(self):
         """The serialization transformers run over the footer container —
@@ -204,7 +204,7 @@ class TestFooterSaveService(EditingBase):
         value = [{"type": "p", "children": [{"text": "saved words"}]}]
         self._service(self._save_body(value)).reply()
         assert self.portal.footer["blocks"][MAIN_REGION]["value"] == value
-        assert self.portal.footer["blocks_layout"] == {"items": [MAIN_REGION]}
+        assert self.portal.footer["blocks_layout"] == {"items": []}
         assert self.request.response.getStatus() == 204
 
     def test_save_never_touches_the_site_title(self):

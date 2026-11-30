@@ -29,7 +29,7 @@ def legacy_footer(text):
 def main_footer(text):
     return {
         "blocks": {"main": {"@type": "plate", "value": [para(text)]}},
-        "blocks_layout": {"items": ["main"]},
+        "blocks_layout": {"items": []},
     }
 
 
@@ -70,6 +70,21 @@ class TestUpgrade1004:
         self.portal.footer = footer
         upgrade(self.setup_tool)
         assert self.portal.footer is footer
+
+    def test_a_footer_listing_main_in_its_layout_loses_it(self):
+        self.portal.footer = {**main_footer("x"), "blocks_layout": {"items": ["main"]}}
+        upgrade(self.setup_tool)
+        assert self.portal.footer == main_footer("x")
+
+    def test_footer_blocks_beside_main_are_reported(self, caplog):
+        footer = legacy_footer("x")
+        footer["blocks"]["img"] = {"@type": "image"}
+        footer["blocks_layout"]["items"].append("img")
+        self.portal.footer = footer
+        with caplog.at_level(logging.WARNING, "collective.blicca.footerblocks.upgrades.v1004"):
+            upgrade(self.setup_tool)
+        assert "no longer render: img" in caplog.text
+        assert self.portal.footer["blocks_layout"] == {"items": ["img"]}
 
     def test_a_footer_with_both_regions_is_left_alone(self, caplog):
         footer = legacy_footer("old")

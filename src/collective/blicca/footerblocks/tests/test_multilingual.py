@@ -59,7 +59,7 @@ def footer_container(text):
                 "value": [{"type": "p", "children": [{"text": text}]}],
             }
         },
-        "blocks_layout": {"items": [MAIN_REGION]},
+        "blocks_layout": {"items": []},
     }
 
 

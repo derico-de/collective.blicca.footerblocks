@@ -26,7 +26,7 @@ def footer_value(text):
                 "value": [{"type": "p", "children": [{"text": text}]}],
             }
         },
-        "blocks_layout": {"items": [MAIN_REGION]},
+        "blocks_layout": {"items": []},
     }
 
 
@@ -117,7 +117,7 @@ class TestRendering:
                         ],
                     }
                 },
-                "blocks_layout": {"items": [MAIN_REGION]},
+                "blocks_layout": {"items": []},
             }
             markup = self._render(self.portal.somewhere)
         finally:
