@@ -3,7 +3,7 @@ name = "collective.blicca.footerblocks"
 version = "1.0.0a4.dev0"
 description = "Blicca rendering of editable footer blocks (collective.volto.footer) on stock Plone and plone.pageletlayout sites"
 readme = "README.md"
-requires-python = ">=3.10"
+requires-python = ">=3.11"
 license = {text = "GPL-2.0-or-later"}
 authors = [
     {name = "Maik Derstappen", email = "md@derico.de"}
@@ -17,7 +17,6 @@ classifiers = [
     "License :: OSI Approved :: GNU General Public License v2 or later (GPLv2+)",
     "Operating System :: OS Independent",
     "Programming Language :: Python",
-    "Programming Language :: Python :: 3.10",
     "Programming Language :: Python :: 3.11",
     "Programming Language :: Python :: 3.12",
 ]
@@ -105,7 +104,7 @@ omit = ["*/tests/*"]
 
 [tool.ruff]
 line-length = 100
-target-version = "py310"
+target-version = "py311"
 
 [tool.ruff.lint]
 select = [

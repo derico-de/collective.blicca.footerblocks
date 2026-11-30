@@ -19,8 +19,8 @@ from plone.app.testing import login
 from plone.app.testing import setRoles
 from plone.app.testing import TEST_USER_ID
 from plone.app.testing import TEST_USER_NAME
-from plone.blicca.auroraeditor import SOMERSAULT_BLOCK_ID
-from plone.blicca.auroraeditor import SOMERSAULT_BLOCK_TYPE
+from plone.blicca.auroraeditor import MAIN_REGION
+from plone.blicca.auroraeditor import PLATE_TYPE
 from plone.blicca.auroraeditor.interfaces import IEditSurfaceTab
 from plone.blicca.auroraeditor.interfaces import IPloneBliccaAuroraeditorLayer
 from plone.restapi.behaviors import IBlocks
@@ -51,15 +51,15 @@ def make_multilingual(portal):
 
 
 def footer_container(text):
-    """A minimal authored footer: one somersault carrying one paragraph."""
+    """A minimal authored footer: one Plate region carrying one paragraph."""
     return {
         "blocks": {
-            SOMERSAULT_BLOCK_ID: {
-                "@type": SOMERSAULT_BLOCK_TYPE,
+            MAIN_REGION: {
+                "@type": PLATE_TYPE,
                 "value": [{"type": "p", "children": [{"text": text}]}],
             }
         },
-        "blocks_layout": {"items": [SOMERSAULT_BLOCK_ID]},
+        "blocks_layout": {"items": [MAIN_REGION]},
     }
 
 
@@ -221,7 +221,7 @@ class TestTheProfileSeeds:
 
         self._apply()
 
-        value = first.footer["blocks"][SOMERSAULT_BLOCK_ID]["value"]
+        value = first.footer["blocks"][MAIN_REGION]["value"]
         assert value == [{"type": "p", "children": [{"text": "Already authored"}]}]
 
     def test_reimporting_the_profile_changes_nothing(self):
@@ -232,7 +232,7 @@ class TestTheProfileSeeds:
 
         self._apply()
 
-        value = first.footer["blocks"][SOMERSAULT_BLOCK_ID]["value"]
+        value = first.footer["blocks"][MAIN_REGION]["value"]
         assert value == [{"type": "p", "children": [{"text": "Edited since"}]}]
 
     def test_an_unauthored_site_still_seeds_nothing(self):
@@ -268,11 +268,11 @@ class TestSeedLanguageFooters:
         self.portal.footer = footer_container("Site footer")
         seed_language_footers(self.portal)
 
-        self.folders[0].footer["blocks"][SOMERSAULT_BLOCK_ID]["value"] = [
+        self.folders[0].footer["blocks"][MAIN_REGION]["value"] = [
             {"type": "p", "children": [{"text": "Edited"}]}
         ]
 
-        site_value = self.portal.footer["blocks"][SOMERSAULT_BLOCK_ID]["value"]
+        site_value = self.portal.footer["blocks"][MAIN_REGION]["value"]
         assert site_value == [{"type": "p", "children": [{"text": "Site footer"}]}]
 
     def test_an_authored_language_footer_is_left_alone(self):
@@ -283,7 +283,7 @@ class TestSeedLanguageFooters:
         seeded = seed_language_footers(self.portal)
 
         assert "/".join(folder.getPhysicalPath()) not in seeded
-        value = folder.footer["blocks"][SOMERSAULT_BLOCK_ID]["value"]
+        value = folder.footer["blocks"][MAIN_REGION]["value"]
         assert value == [{"type": "p", "children": [{"text": "Already authored"}]}]
 
     def test_running_it_twice_changes_nothing(self):

@@ -21,8 +21,8 @@ from plone.app.testing import setRoles
 from plone.app.testing import SITE_OWNER_NAME
 from plone.app.testing import SITE_OWNER_PASSWORD
 from plone.app.testing import TEST_USER_ID
-from plone.blicca.auroraeditor import SOMERSAULT_BLOCK_ID
-from plone.blicca.auroraeditor import SOMERSAULT_BLOCK_TYPE
+from plone.blicca.auroraeditor import MAIN_REGION
+from plone.blicca.auroraeditor import PLATE_TYPE
 
 
 BROWSER_ACCEPT = "text/html,application/xhtml+xml,application/xml;q=0.9,*/*;q=0.8"
@@ -35,12 +35,12 @@ def save_body(text):
     return {
         "title": "ignored by the service",
         "blocks": {
-            SOMERSAULT_BLOCK_ID: {
-                "@type": SOMERSAULT_BLOCK_TYPE,
+            MAIN_REGION: {
+                "@type": PLATE_TYPE,
                 "value": [{"type": "p", "children": [{"text": text}]}],
             }
         },
-        "blocks_layout": {"items": [SOMERSAULT_BLOCK_ID]},
+        "blocks_layout": {"items": [MAIN_REGION]},
     }
 
 
@@ -92,7 +92,7 @@ class TestFooterSurfaceOverHttp:
         assert response.status_code == 204
 
         transaction.begin()
-        stored = self.portal.footer["blocks"][SOMERSAULT_BLOCK_ID]["value"]
+        stored = self.portal.footer["blocks"][MAIN_REGION]["value"]
         assert stored == [{"type": "p", "children": [{"text": "saved over http"}]}]
 
     def test_the_saved_footer_shows_up_on_a_page(self):
@@ -146,7 +146,7 @@ class TestFooterSurfaceOverHttp:
         transaction.commit()
         config = self._mount_config()
         body = save_body("x")
-        body["blocks"][SOMERSAULT_BLOCK_ID]["value"] = [
+        body["blocks"][MAIN_REGION]["value"] = [
             {
                 "type": "p",
                 "children": [
@@ -172,7 +172,7 @@ class TestFooterSurfaceOverHttp:
         )
         assert response.status_code == 200
         returned = response.json()
-        url = returned["blocks"][SOMERSAULT_BLOCK_ID]["value"][0]["children"][0]["data"]["url"]
+        url = returned["blocks"][MAIN_REGION]["value"][0]["children"][0]["data"]["url"]
         # Stored as resolveuid, handed back resolved.
         assert "resolveuid" not in url
         assert url.endswith("/imprint")

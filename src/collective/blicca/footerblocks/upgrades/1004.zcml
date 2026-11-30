@@ -1,0 +1,19 @@
+<configure
+    xmlns="http://namespaces.zope.org/zope"
+    xmlns:genericsetup="http://namespaces.zope.org/genericsetup"
+    i18n_domain="collective.blicca.footerblocks">
+
+  <genericsetup:upgradeSteps
+      source="1003"
+      destination="1004"
+      profile="collective.blicca.footerblocks:default">
+
+    <genericsetup:upgradeStep
+        title="Store the footer body in the main Plate region"
+        description="Move footer.blocks.__somersault__ to footer.blocks.main with @type plate on the site root and every footer carrier"
+        handler=".v1004.upgrade"
+        />
+
+  </genericsetup:upgradeSteps>
+
+</configure>

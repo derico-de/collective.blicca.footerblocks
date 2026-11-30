@@ -17,7 +17,7 @@ know the answer: the stock viewlet (viewlets.py, ``IPortalFooter``) and the
 plone.pageletlayout element (pagelets.py, ``ILayoutManager``) both call
 :func:`footer_blocks_html` and hand the result to the one shared template.
 
-The footer is an **Aurora (Plate) container**: a somersault block whose
+The footer is an **Aurora (Plate) container**: a Plate region whose
 tree carries the text plus any registered block add-on's ``ploneBlock``
 nodes, all dispatched by the same pipeline that renders a page body. Volto
 ``slate`` blocks are not supported — there is no ``aurora-block-slate``

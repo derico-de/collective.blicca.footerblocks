@@ -17,8 +17,8 @@ from plone.app.testing import logout
 from plone.app.testing import setRoles
 from plone.app.testing import TEST_USER_ID
 from plone.app.testing import TEST_USER_NAME
-from plone.blicca.auroraeditor import SOMERSAULT_BLOCK_ID
-from plone.blicca.auroraeditor import SOMERSAULT_BLOCK_TYPE
+from plone.blicca.auroraeditor import MAIN_REGION
+from plone.blicca.auroraeditor import PLATE_TYPE
 from plone.blicca.auroraeditor.interfaces import IPloneBliccaAuroraeditorLayer
 from zope.component import getMultiAdapter
 from zope.component import queryMultiAdapter
@@ -28,15 +28,15 @@ from zope.interface import Interface
 from collective.blicca.footerblocks.interfaces import ICollectiveBliccaFooterblocksLayer
 
 
-def somersault_footer(value):
+def plate_footer(value):
     return {
         "blocks": {
-            SOMERSAULT_BLOCK_ID: {
-                "@type": SOMERSAULT_BLOCK_TYPE,
+            MAIN_REGION: {
+                "@type": PLATE_TYPE,
                 "value": value,
             }
         },
-        "blocks_layout": {"items": [SOMERSAULT_BLOCK_ID]},
+        "blocks_layout": {"items": [MAIN_REGION]},
     }
 
 
@@ -113,14 +113,14 @@ class TestEditFooterView(EditingBase):
         assert 'aria-current="page"' in markup
 
     def test_authored_footer_feeds_the_editor(self):
-        self.portal.footer = somersault_footer([
+        self.portal.footer = plate_footer([
             {"type": "p", "children": [{"text": "footer words"}]}
         ])
         view = self._called_view()
         data = view.config()["data"]
-        value = data["blocks"][SOMERSAULT_BLOCK_ID]["value"]
+        value = data["blocks"][MAIN_REGION]["value"]
         assert value == [{"type": "p", "children": [{"text": "footer words"}]}]
-        assert data["blocks_layout"] == {"items": [SOMERSAULT_BLOCK_ID]}
+        assert data["blocks_layout"] == {"items": [MAIN_REGION]}
 
     def test_resolveuid_links_resolve_for_the_editor(self):
         """The serialization transformers run over the footer container —
@@ -129,7 +129,7 @@ class TestEditFooterView(EditingBase):
             container=self.portal, type="Document", id="imprint", title="Imprint"
         )
         uid = api.content.get_uuid(page)
-        self.portal.footer = somersault_footer([
+        self.portal.footer = plate_footer([
             {
                 "type": "p",
                 "children": [
@@ -142,7 +142,7 @@ class TestEditFooterView(EditingBase):
             }
         ])
         view = self._called_view()
-        url = view.config()["data"]["blocks"][SOMERSAULT_BLOCK_ID]["value"][0]["children"][0][
+        url = view.config()["data"]["blocks"][MAIN_REGION]["value"][0]["children"][0][
             "data"
         ]["url"]
         assert "resolveuid" not in url
@@ -168,8 +168,8 @@ class TestEditFooterView(EditingBase):
         }
         view = self._called_view()
         data = view.config()["data"]
-        assert list(data["blocks"]) == [SOMERSAULT_BLOCK_ID]
-        assert data["blocks"][SOMERSAULT_BLOCK_ID]["value"] == [
+        assert list(data["blocks"]) == [MAIN_REGION]
+        assert data["blocks"][MAIN_REGION]["value"] == [
             {"type": "p", "children": [{"text": "from volto"}]}
         ]
 
@@ -186,7 +186,7 @@ class TestFooterSaveService(EditingBase):
         )
 
     def _save_body(self, value, title="ignored"):
-        return {"title": title, **somersault_footer(value)}
+        return {"title": title, **plate_footer(value)}
 
     def test_the_service_is_registered_for_json_patch(self):
         """plone.rest dispatch: PATCH + Accept application/json on the
@@ -203,8 +203,8 @@ class TestFooterSaveService(EditingBase):
     def test_save_stores_the_container_in_the_footer_field(self):
         value = [{"type": "p", "children": [{"text": "saved words"}]}]
         self._service(self._save_body(value)).reply()
-        assert self.portal.footer["blocks"][SOMERSAULT_BLOCK_ID]["value"] == value
-        assert self.portal.footer["blocks_layout"] == {"items": [SOMERSAULT_BLOCK_ID]}
+        assert self.portal.footer["blocks"][MAIN_REGION]["value"] == value
+        assert self.portal.footer["blocks_layout"] == {"items": [MAIN_REGION]}
         assert self.request.response.getStatus() == 204
 
     def test_save_never_touches_the_site_title(self):
@@ -234,7 +234,7 @@ class TestFooterSaveService(EditingBase):
             }
         ]
         self._service(self._save_body(value)).reply()
-        stored = self.portal.footer["blocks"][SOMERSAULT_BLOCK_ID]["value"]
+        stored = self.portal.footer["blocks"][MAIN_REGION]["value"]
         assert "resolveuid/" in stored[0]["children"][0]["data"]["url"]
 
     def test_a_foreign_lock_forbids_saving(self):
@@ -297,7 +297,7 @@ class TestFooterChromePolicy(EditingBase):
         assert self._render(self.portal).strip() == ""
 
     def test_authored_footer_has_no_inline_edit_link(self):
-        self.portal.footer = somersault_footer([
+        self.portal.footer = plate_footer([
             {"type": "p", "children": [{"text": "footer words"}]}
         ])
         markup = self._render(self.portal)
@@ -306,14 +306,14 @@ class TestFooterChromePolicy(EditingBase):
         assert "@@edit-footer" not in markup
 
     def test_footer_is_hidden_on_its_editing_surface(self):
-        self.portal.footer = somersault_footer([
+        self.portal.footer = plate_footer([
             {"type": "p", "children": [{"text": "words being edited"}]}
         ])
         self.request["ACTUAL_URL"] = f"{self.portal.absolute_url()}/@@edit-footer"
         assert self._render(self.portal).strip() == ""
 
     def test_visitors_still_see_an_authored_footer(self):
-        self.portal.footer = somersault_footer([
+        self.portal.footer = plate_footer([
             {"type": "p", "children": [{"text": "public words"}]}
         ])
         logout()

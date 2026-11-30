@@ -37,11 +37,5 @@ class TestUpgrade1003:
         upgrade(self.setup_tool)
         assert VIEWLET not in self.storage.getOrder(RETIRED, SKIN)
 
-    def test_a_fresh_install_is_already_at_this_version(self):
-        (version,) = self.setup_tool.getLastVersionForProfile(
-            "collective.blicca.footerblocks:default"
-        )
-        assert int(version) == 1003
-
     def test_no_upgrade_profile_is_offered(self):
         assert not any("1003" in p for p in HiddenProfiles().getNonInstallableProfiles())

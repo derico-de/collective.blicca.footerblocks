@@ -8,8 +8,8 @@ test_footer_pagelet.py (plone.pageletlayout).
 import pytest
 from plone.app.testing import setRoles
 from plone.app.testing import TEST_USER_ID
-from plone.blicca.auroraeditor import SOMERSAULT_BLOCK_ID
-from plone.blicca.auroraeditor import SOMERSAULT_BLOCK_TYPE
+from plone.blicca.auroraeditor import MAIN_REGION
+from plone.blicca.auroraeditor import PLATE_TYPE
 from plone.blicca.auroraeditor.interfaces import IPloneBliccaAuroraeditorLayer
 from zope.interface import alsoProvides
 
@@ -18,15 +18,15 @@ from collective.blicca.footerblocks.interfaces import ICollectiveBliccaFooterblo
 
 
 def footer_value(text):
-    """A footer container the way Aurora saves one: a somersault block."""
+    """A footer container the way Aurora saves one: one Plate region."""
     return {
         "blocks": {
-            SOMERSAULT_BLOCK_ID: {
-                "@type": SOMERSAULT_BLOCK_TYPE,
+            MAIN_REGION: {
+                "@type": PLATE_TYPE,
                 "value": [{"type": "p", "children": [{"text": text}]}],
             }
         },
-        "blocks_layout": {"items": [SOMERSAULT_BLOCK_ID]},
+        "blocks_layout": {"items": [MAIN_REGION]},
     }
 
 
@@ -85,7 +85,7 @@ class TestRendering:
 
     def test_block_addon_nodes_dispatch_to_their_renderer(self):
         """ "Our blocks" work in the footer: a ``ploneBlock`` node inside the
-        somersault tree dispatches to its ``aurora-block-<@type>`` view,
+        Plate tree dispatches to its ``aurora-block-<@type>`` view,
         exactly as in a page body."""
         from plone.blicca.auroraeditor.rendering import BaseBlockView
         from zope.component import getGlobalSiteManager
@@ -105,8 +105,8 @@ class TestRendering:
         try:
             self.portal.footer = {
                 "blocks": {
-                    SOMERSAULT_BLOCK_ID: {
-                        "@type": SOMERSAULT_BLOCK_TYPE,
+                    MAIN_REGION: {
+                        "@type": PLATE_TYPE,
                         "value": [
                             {"type": "p", "children": [{"text": "before"}]},
                             {
@@ -117,7 +117,7 @@ class TestRendering:
                         ],
                     }
                 },
-                "blocks_layout": {"items": [SOMERSAULT_BLOCK_ID]},
+                "blocks_layout": {"items": [MAIN_REGION]},
             }
             markup = self._render(self.portal.somewhere)
         finally:
