@@ -8,7 +8,7 @@ behavior's marker (configure.zcml), all subclassing the promised
 - ``@@edit-footer`` — the edit page: the unchanged editor remote, mounted
   on the carrier's *authored* footer container (never the behavior's slate
   "Edit" seed, mirroring the renderer), with Volto-authored slate blocks
-  adopted into a somersault in memory;
+  adopted into one Plate region in memory;
 - ``PATCH <carrier>/@footerblocks`` — the save target the mount config's
   ``contentUrl`` points at: standard save body in, deserialization
   transformers run, container stored in ``footer``, the body's ``title``

@@ -15,7 +15,7 @@ from plone.app.testing import login
 from plone.app.testing import setRoles
 from plone.app.testing import TEST_USER_ID
 from plone.app.testing import TEST_USER_NAME
-from plone.blicca.auroraeditor import SOMERSAULT_BLOCK_ID
+from plone.blicca.auroraeditor import MAIN_REGION
 from zope.interface import alsoProvides
 
 from collective.blicca.footerblocks.footer import footer_blocks_html
@@ -96,7 +96,7 @@ class TestMultilingualUpgrade1001:
 
         upgrade(self.setup_tool)
 
-        value = folder.footer["blocks"][SOMERSAULT_BLOCK_ID]["value"]
+        value = folder.footer["blocks"][MAIN_REGION]["value"]
         assert value == [{"type": "p", "children": [{"text": "Authored by hand"}]}]
 
     def test_running_it_on_an_already_seeded_site_changes_nothing(self):
