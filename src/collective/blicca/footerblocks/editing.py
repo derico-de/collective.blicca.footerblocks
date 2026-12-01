@@ -37,12 +37,12 @@ class FooterEditView(AuroraFieldEditView):
     # actually appear in the published footer.
     show_title = False
 
-    # A footer is a full-bleed band, so its text blocks may go `full` —
-    # the width the base surface withholds because a body paragraph has
-    # no business breaking out of the page grid. Opting in here rather
-    # than in AuroraFieldEditView: a field surface is not full-bleed by
-    # nature, this one is.
-    text_block_widths = AuroraFieldEditView.text_block_widths + ("full",)
+    # A footer is a full-bleed band, so its text blocks get every width of
+    # the site's blockWidth entry, `full` included, which the base surface
+    # withholds because a body paragraph should not break out of the page
+    # grid. The override lives here rather than in AuroraFieldEditView: a
+    # field surface is not full-bleed by nature, this one is.
+    withheld_text_block_widths = ()
 
 
 class FooterBlocksPatch(FieldBlocksPatch):

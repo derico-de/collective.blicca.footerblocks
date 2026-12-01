@@ -3,6 +3,11 @@
 ## 2.0.0a1 (unreleased)
 
 
+- The footer's text blocks offer every width of the editor's `blockWidth`
+  entry in `block_style_fields`, `full` included, so a width the site adds
+  reaches them too. The view sets `withheld_text_block_widths = ()`, as
+  `text_block_widths` is now derived. Requires the `plone.blicca.auroraeditor`
+  with the `block_style_fields` record.
 - Store the footer body in the `main` region with `"@type": "plate"`, as
   the editor now stores page bodies. Upgrade step 1004 moves authored
   footers off `__somersault__`, on the site root and every footer carrier.
