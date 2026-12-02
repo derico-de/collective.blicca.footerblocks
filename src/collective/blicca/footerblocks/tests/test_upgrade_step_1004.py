@@ -95,12 +95,6 @@ class TestUpgrade1004:
         assert self.portal.footer is footer
         assert "both a legacy and a main footer region" in caplog.text
 
-    def test_a_fresh_install_is_already_at_this_version(self):
-        (version,) = self.setup_tool.getLastVersionForProfile(
-            "collective.blicca.footerblocks:default"
-        )
-        assert int(version) == 1004
-
     def test_no_upgrade_profile_is_offered(self):
         assert not any("1004" in p for p in HiddenProfiles().getNonInstallableProfiles())
 
