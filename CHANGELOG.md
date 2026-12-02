@@ -3,6 +3,11 @@
 ## 2.0.0a1 (unreleased)
 
 
+- Upgrade step 1005 renames the block background `backgroundColor` to `theme` in the
+  footers of the site root and every footer carrier, as the editor's upgrade step 1014
+  does for page bodies. Callout colours stay. Needs `plone.blicca.auroraeditor` with
+  profile version 1014.
+
 - The footer's text blocks offer every width of the editor's `blockWidth`
   entry in `block_style_fields`, `full` included, so a width the site adds
   reaches them too. The view sets `withheld_text_block_widths = ()`, as

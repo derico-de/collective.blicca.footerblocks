@@ -1,0 +1,19 @@
+<configure
+    xmlns="http://namespaces.zope.org/zope"
+    xmlns:genericsetup="http://namespaces.zope.org/genericsetup"
+    i18n_domain="collective.blicca.footerblocks">
+
+  <genericsetup:upgradeSteps
+      source="1004"
+      destination="1005"
+      profile="collective.blicca.footerblocks:default">
+
+    <genericsetup:upgradeStep
+        title="Rename the block background to theme in footers"
+        description="Rename backgroundColor to theme on the footer blocks of the site root and every footer carrier"
+        handler=".v1005.upgrade"
+        />
+
+  </genericsetup:upgradeSteps>
+
+</configure>
