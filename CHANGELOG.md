@@ -1,6 +1,6 @@
 # Changelog
 
-## 2.0.0a1 (unreleased)
+## 2.0.0a1 (2026-12-03)
 
 
 - Upgrade step 1005 renames the block background `backgroundColor` to `theme` in the
