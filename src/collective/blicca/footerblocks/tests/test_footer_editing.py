@@ -113,9 +113,7 @@ class TestEditFooterView(EditingBase):
         assert 'aria-current="page"' in markup
 
     def test_authored_footer_feeds_the_editor(self):
-        self.portal.footer = plate_footer([
-            {"type": "p", "children": [{"text": "footer words"}]}
-        ])
+        self.portal.footer = plate_footer([{"type": "p", "children": [{"text": "footer words"}]}])
         view = self._called_view()
         data = view.config()["data"]
         value = data["blocks"][MAIN_REGION]["value"]
@@ -142,9 +140,7 @@ class TestEditFooterView(EditingBase):
             }
         ])
         view = self._called_view()
-        url = view.config()["data"]["blocks"][MAIN_REGION]["value"][0]["children"][0][
-            "data"
-        ]["url"]
+        url = view.config()["data"]["blocks"][MAIN_REGION]["value"][0]["children"][0]["data"]["url"]
         assert "resolveuid" not in url
         assert url.endswith("/imprint")
 
@@ -297,9 +293,7 @@ class TestFooterChromePolicy(EditingBase):
         assert self._render(self.portal).strip() == ""
 
     def test_authored_footer_has_no_inline_edit_link(self):
-        self.portal.footer = plate_footer([
-            {"type": "p", "children": [{"text": "footer words"}]}
-        ])
+        self.portal.footer = plate_footer([{"type": "p", "children": [{"text": "footer words"}]}])
         markup = self._render(self.portal)
         assert "footer words" in markup
         assert "element-footerblocks-edit" not in markup
@@ -313,9 +307,7 @@ class TestFooterChromePolicy(EditingBase):
         assert self._render(self.portal).strip() == ""
 
     def test_visitors_still_see_an_authored_footer(self):
-        self.portal.footer = plate_footer([
-            {"type": "p", "children": [{"text": "public words"}]}
-        ])
+        self.portal.footer = plate_footer([{"type": "p", "children": [{"text": "public words"}]}])
         logout()
         markup = self._render(self.portal)
         assert "public words" in markup

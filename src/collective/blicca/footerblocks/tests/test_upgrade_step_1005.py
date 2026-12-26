@@ -17,7 +17,10 @@ def para(text, **settings):
 
 
 def footer(*nodes):
-    return {"blocks": {"main": {"@type": "plate", "value": list(nodes)}}, "blocks_layout": {"items": []}}
+    return {
+        "blocks": {"main": {"@type": "plate", "value": list(nodes)}},
+        "blocks_layout": {"items": []},
+    }
 
 
 class TestUpgrade1005:
