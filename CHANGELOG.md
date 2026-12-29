@@ -1,6 +1,6 @@
 # Changelog
 
-## 2.0.0a2 (unreleased)
+## 2.0.0a2 (2026-12-29)
 
 
 - Show screenshots in the README.
