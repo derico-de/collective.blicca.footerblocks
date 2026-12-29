@@ -16,6 +16,16 @@ This package is the Blicca-Plone half: it renders that field through
 [plone.blicca.auroraeditor](https://github.com/derico-de/plone.blicca.auroraeditor)
 and mounts the Aurora editor on it.
 
+## Screenshots
+
+A footer with an address, links and the site actions. In the Barceloneta theme it closes the page, below the theme's own footer:
+
+![A page with a three-column footer at the bottom](https://raw.githubusercontent.com/derico-de/collective.blicca.footerblocks/main/docs/screenshots/footer.png)
+
+The same footer in the editor's **Footer** tab:
+
+![The three footer columns on the editor canvas and the block settings in the sidebar](https://raw.githubusercontent.com/derico-de/collective.blicca.footerblocks/main/docs/screenshots/editor.png)
+
 ## Features
 
 - **Blocks in the footer.** Paragraphs, links, lists, and every Aurora block
