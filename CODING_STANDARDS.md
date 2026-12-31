@@ -10,6 +10,9 @@ rolemap, ...) gets an upgrade step, in unreleased alphas too. Scaffold it
 with `plonecli add upgrade_step`, which also bumps the profile version, and
 narrow its handler to the import step that changed.
 
+plonecli knows `profiles/default` only. Write a step for the `multilingual`
+profile by hand, after the model of `upgrades/multilingual_1001.zcml`.
+
 ## Docstrings are short or absent
 
 A function that needs a paragraph of explanation gets a better name or a
